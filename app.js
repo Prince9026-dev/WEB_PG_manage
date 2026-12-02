@@ -3,6 +3,8 @@ const path = require("path");
 require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
+const adminRoutes = require("./routes/adminroutes");
+const roomRoutes = require("./routes/roomRoutes");
 
 const session = require("express-session");
 if (!process.env.SESSION_SECRET) {
@@ -52,6 +54,9 @@ app.get("/db-test", async (req, res) => {
         res.status(500).send("Database connection failed.");
     }
 });
+
+app.use("/admin", adminRoutes);
+app.use("/admin/rooms", roomRoutes);
 
 // Server
 const PORT = process.env.PORT || 3000;

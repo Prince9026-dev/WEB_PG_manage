@@ -1,0 +1,134 @@
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.page-header p {
+    color: #718096;
+    margin-top: 8px;
+}
+
+.add-btn {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: #1d4ed8;
+}
+
+.room-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.room-stat {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.room-stat h3 {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+.room-stat h2 {
+    font-size: 28px;
+    color: #1d4ed8;
+}
+
+.room-table-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.room-table-container h2 {
+    margin-bottom: 22px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    background: #f8fafc;
+    color: #526078;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+.room-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.room-status.available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.room-status.occupied {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.room-status.maintenance {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #718096;
+}
+
+.empty-state h3 {
+    color: #263247;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .room-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .room-table-container {
+        padding: 15px;
+    }
+}

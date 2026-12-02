@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | PMS</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h2>PMS Admin</h2>
+
+        <div>
+            Welcome, <%= user.name %>
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h3>Management</h3>
+            <a href="/admin/dashboard" class="active">Dashboard</a>
+            <a href="#">Rooms</a>
+            <a href="#">Tenants</a>
+            <a href="#">Bookings</a>
+            <a href="#">Payments</a>
+            <a href="#">Expenses</a>
+            <a href="#">Complaints</a>
+        </aside>
+
+        <main class="main-content">
+            <h1>Dashboard Overview</h1>
+            <p>Manage your PG operations from one place.</p>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Rooms</h3>
+                    <h2>0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Occupied Beds</h3>
+                    <h2>0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Available Beds</h3>
+                    <h2>0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Tenants</h3>
+                    <h2>0</h2>
+                </div>
+            </section>
+
+            <section class="welcome-card">
+                <h2>Welcome to your PG Management System</h2>
+                <p>
+                    Your admin dashboard is ready. Soon you will be able
+                    to manage rooms, tenants, bookings and payments here.
+                </p>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

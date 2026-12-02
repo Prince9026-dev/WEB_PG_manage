@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Room | PMS</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h2>PMS Admin</h2>
+
+        <div>
+            Welcome, <%= user.name %>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h3>Management</h3>
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/rooms" class="active">Rooms</a>
+            <a href="#">Tenants</a>
+            <a href="#">Bookings</a>
+            <a href="#">Payments</a>
+            <a href="#">Expenses</a>
+            <a href="#">Complaints</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Add New Room</h1>
+                    <p>Enter the room details and bed capacity.</p>
+                </div>
+
+                <a href="/admin/rooms" class="add-btn">
+                    Back to Rooms
+                </a>
+            </div>
+
+            <section class="room-table-container">
+
+                <form action="/admin/rooms/add" method="POST" class="room-form">
+
+                    <div class="form-group">
+                        <label for="room_number">Room Number *</label>
+                        <input
+                            type="text"
+                            id="room_number"
+                            name="room_number"
+                            placeholder="Example: 101"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room_type">Room Type *</label>
+                        <select id="room_type" name="room_type" required>
+                            <option value="">Select room type</option>
+                            <option value="Single">Single Sharing</option>
+                            <option value="Double">Double Sharing</option>
+                            <option value="Triple">Triple Sharing</option>
+                            <option value="Four Sharing">Four Sharing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthly_rent">Monthly Rent (₹) *</label>
+                        <input
+                            type="number"
+                            id="monthly_rent"
+                            name="monthly_rent"
+                            placeholder="Example: 5000"
+                            min="1"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Number of Beds *</label>
+                        <input
+                            type="number"
+                            id="capacity"
+                            name="capacity"
+                            placeholder="Example: 2"
+                            min="1"
+                            max="20"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Room Description</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Enter room details or facilities..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Room
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

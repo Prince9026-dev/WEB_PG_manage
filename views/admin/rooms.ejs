@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management | PMS</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h2>PMS Admin</h2>
+
+        <div>
+            Welcome, <%= user.name %>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h3>Management</h3>
+
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/rooms" class="active">Rooms</a>
+            <a href="#">Tenants</a>
+            <a href="#">Bookings</a>
+            <a href="#">Payments</a>
+            <a href="#">Expenses</a>
+            <a href="#">Complaints</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Room Management</h1>
+                    <p>Manage your PG rooms and bed availability.</p>
+                </div>
+
+                <a href="/admin/rooms/add" class="add-btn">
+                    + Add New Room
+                </a>
+            </div>
+
+            <section class="room-stats">
+
+                <div class="room-stat">
+                    <h3>Total Rooms</h3>
+                    <h2><%= rooms.length %></h2>
+                </div>
+
+                <div class="room-stat">
+                    <h3>Total Beds</h3>
+                    <h2>
+                        <%= rooms.reduce((sum, room) =>
+                            sum + Number(room.total_beds), 0) %>
+                    </h2>
+                </div>
+
+                <div class="room-stat">
+                    <h3>Available Beds</h3>
+                    <h2>
+                        <%= rooms.reduce((sum, room) =>
+                            sum + Number(room.available_beds || 0), 0) %>
+                    </h2>
+                </div>
+
+            </section>
+
+            <section class="room-table-container">
+
+                <h2>All Rooms</h2>
+
+                <% if (rooms.length === 0) { %>
+
+                    <div class="empty-state">
+                        <h3>No Rooms Added Yet</h3>
+                        <p>Start by adding your first PG room.</p>
+                    </div>
+
+                <% } else { %>
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room No.</th>
+                                    <th>Room Type</th>
+                                    <th>Monthly Rent</th>
+                                    <th>Total Beds</th>
+                                    <th>Available Beds</th>
+                                    <th>Occupied Beds</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% rooms.forEach(room => { %>
+
+                                    <tr>
+                                        <td><%= room.room_number %></td>
+                                        <td><%= room.room_type %></td>
+
+                                        <td>
+                                            ₹<%= Number(room.monthly_rent).toLocaleString("en-IN") %>
+                                        </td>
+
+                                        <td><%= room.total_beds %></td>
+
+                                        <td><%= room.available_beds || 0 %></td>
+
+                                        <td><%= room.occupied_beds || 0 %></td>
+
+                                        <td>
+                                            <span class="room-status <%= room.status %>">
+                                                <%= room.status %>
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                <% }) %>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
