@@ -1,0 +1,125 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #263247;
+}
+
+.tenant-header {
+    background: #172b4d;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.tenant-header div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tenant-header button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tenant-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #718096;
+}
+
+.tenant-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tenant-card,
+.tenant-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.tenant-card h3 {
+    color: #718096;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.tenant-card h2 {
+    color: #2563eb;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.tenant-card p,
+.tenant-section p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+.tenant-section {
+    margin-top: 25px;
+}
+
+.tenant-section h2 {
+    margin-bottom: 20px;
+}
+
+.tenant-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.tenant-links a {
+    text-decoration: none;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 16px;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.tenant-links a:hover {
+    background: #dbeafe;
+}
+
+@media(max-width: 768px) {
+    .tenant-cards,
+    .tenant-links {
+        grid-template-columns: 1fr;
+    }
+
+    .tenant-header {
+        flex-wrap: wrap;
+    }
+}

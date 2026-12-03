@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tenant Dashboard | PMS</title>
+
+    <link rel="stylesheet" href="/css/tenant.css">
+</head>
+
+<body>
+
+    <header class="tenant-header">
+        <h2>PMS Tenant Portal</h2>
+
+        <div>
+            Welcome, <%= user.name %>
+
+            <form action="/logout" method="POST">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="tenant-container">
+
+        <section class="welcome-section">
+            <h1>Hello, <%= user.name %>!</h1>
+            <p>Welcome to your PG tenant dashboard.</p>
+        </section>
+
+        <section class="tenant-cards">
+
+            <div class="tenant-card">
+                <h3>My Room</h3>
+                <h2>Not Assigned</h2>
+                <p>Your room details will appear here.</p>
+            </div>
+
+            <div class="tenant-card">
+                <h3>Monthly Rent</h3>
+                <h2>₹0</h2>
+                <p>Rent information will appear here.</p>
+            </div>
+
+            <div class="tenant-card">
+                <h3>Payment Status</h3>
+                <h2>Pending</h2>
+                <p>Your payment information will appear here.</p>
+            </div>
+
+        </section>
+
+        <section class="tenant-section">
+            <h2>My Account</h2>
+
+            <div class="tenant-links">
+                <a href="#">My Profile</a>
+                <a href="#">My Payments</a>
+                <a href="#">Complaints</a>
+                <a href="#">PG Notices</a>
+            </div>
+        </section>
+
+        <section class="tenant-section">
+            <h2>Need Help?</h2>
+            <p>
+                Contact your PG administrator for room allocation,
+                rent details or any other assistance.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

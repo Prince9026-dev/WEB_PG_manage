@@ -7,6 +7,7 @@
     <title>Room Management | PMS</title>
     <link rel="stylesheet" href="/css/admin.css">
     <link rel="stylesheet" href="/css/rooms.css">
+    <!-- <link rel="stylesheet" href="/css/rooms.css"> -->
 </head>
 <body>
 
@@ -99,6 +100,7 @@
                                     <th>Available Beds</th>
                                     <th>Occupied Beds</th>
                                     <th>Status</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
 
@@ -123,6 +125,11 @@
                                             <span class="room-status <%= room.status %>">
                                                 <%= room.status %>
                                             </span>
+                                        </td>
+                                        <td>
+                                            <a href="/admin/beds/<%= room.room_id %>" class="add-btn">
+                                                View Beds
+                                            </a>
                                         </td>
                                     </tr>
 

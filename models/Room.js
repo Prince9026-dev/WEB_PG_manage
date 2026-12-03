@@ -74,6 +74,23 @@ class Room {
         }
     }
 
+    static async getBedsByRoomId(roomId) {
+    const sql = `
+        SELECT
+            bed_id,
+            room_id,
+            bed_number,
+            status
+        FROM beds
+        WHERE room_id = ?
+        ORDER BY bed_id
+    `;
+
+    const [rows] = await db.execute(sql, [roomId]);
+
+    return rows;
+}
+
 }
 
 module.exports = Room;

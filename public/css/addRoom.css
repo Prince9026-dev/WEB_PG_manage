@@ -1,0 +1,209 @@
+/* 
+/* Add Room Form */
+
+.room-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.room-form .form-group {
+    margin-bottom: 23px;
+}
+
+.room-form label {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.room-form input,
+.room-form select,
+.room-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.room-form input,
+.room-form select {
+    height: 46px;
+}
+
+.room-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.room-form input::placeholder,
+.room-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+.room-form input:focus,
+.room-form select:focus,
+.room-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.room-form .save-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.room-form .save-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.room-form .save-btn:active {
+    transform: translateY(0);
+}
+
+/* Add Room Form Responsive */
+
+@media (max-width: 600px) {
+    .room-form .save-btn {
+        width: 100%;
+    }
+} */
+
+
+
+/* ADD ROOM PAGE */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background: #f4f6fb;
+}
+
+/* Form Card */
+
+.room-table-container {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    max-width: 850px;
+}
+
+/* Form Layout */
+
+.room-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.room-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    margin: 0;
+}
+
+.room-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Inputs */
+
+.room-form input,
+.room-form select,
+.room-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d5dce7;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.room-form input,
+.room-form select {
+    height: 46px;
+}
+
+.room-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.room-form input:focus,
+.room-form select:focus,
+.room-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.room-form input::placeholder,
+.room-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Save Button */
+
+.room-form .save-btn {
+    width: fit-content;
+    min-width: 145px;
+    padding: 13px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.room-form .save-btn:hover {
+    background: #1d4ed8;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 18px;
+    }
+
+    .room-table-container {
+        padding: 22px 17px;
+    }
+
+    .room-form .save-btn {
+        width: 100%;
+    }
+}

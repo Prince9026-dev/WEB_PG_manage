@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bed Management | PMS</title>
+
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h2>PMS Admin</h2>
+
+        <div>
+            Welcome, <%= user.name %>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h3>Management</h3>
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/rooms" class="active">Rooms</a>
+            <a href="#">Tenants</a>
+            <a href="#">Bookings</a>
+            <a href="#">Payments</a>
+            <a href="#">Expenses</a>
+            <a href="#">Complaints</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Bed Management</h1>
+                    <p>Manage beds and availability in Room <%= room.room_number %>.</p>
+                </div>
+
+                <a href="/admin/rooms" class="add-btn">
+                    Back to Rooms
+                </a>
+            </div>
+
+            <section class="room-stats">
+
+                <div class="room-stat">
+                    <h3>Total Beds</h3>
+                    <h2><%= beds.length %></h2>
+                </div>
+
+                <div class="room-stat">
+                    <h3>Available Beds</h3>
+                    <h2><%= beds.filter(b => b.status === "available").length %></h2>
+                </div>
+
+                <div class="room-stat">
+                    <h3>Occupied Beds</h3>
+                    <h2><%= beds.filter(b => b.status === "occupied").length %></h2>
+                </div>
+
+            </section>
+
+            <section class="room-table-container">
+
+                <h2>Room <%= room.room_number %> - Bed Details</h2>
+
+                <div class="bed-grid">
+
+                    <% beds.forEach(bed => { %>
+
+                        <div class="bed-card">
+
+                            <div class="bed-card-header">
+                                <h3><%= bed.bed_number %></h3>
+
+                                <span class="room-status <%= bed.status %>">
+                                    <%= bed.status %>
+                                </span>
+                            </div>
+
+                            <p>Bed ID: #<%= bed.bed_id %></p>
+
+                            <div class="bed-card-footer">
+                                <span>Room <%= room.room_number %></span>
+                                <strong>₹<%= Number(room.monthly_rent).toLocaleString("en-IN") %>/month</strong>
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+                <% if (beds.length === 0) { %>
+                    <div class="empty-state">
+                        <h3>No Beds Found</h3>
+                        <p>This room currently has no beds.</p>
+                    </div>
+                <% } %>
+
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

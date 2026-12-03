@@ -5,6 +5,9 @@ require("dotenv").config();
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminroutes");
 const roomRoutes = require("./routes/roomRoutes");
+const tenantRoutes = require("./routes/tenantRoutes");
+const bedRoutes = require("./routes/bedRoutes");
+
 
 const session = require("express-session");
 if (!process.env.SESSION_SECRET) {
@@ -57,6 +60,8 @@ app.get("/db-test", async (req, res) => {
 
 app.use("/admin", adminRoutes);
 app.use("/admin/rooms", roomRoutes);
+app.use("/tenant", tenantRoutes);
+app.use("/admin/beds", bedRoutes);
 
 // Server
 const PORT = process.env.PORT || 3000;

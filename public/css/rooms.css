@@ -132,3 +132,80 @@ td {
         padding: 15px;
     }
 }
+
+
+/* beds style  */
+
+
+/* BED MANAGEMENT */
+
+.bed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.bed-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.2s ease;
+}
+
+.bed-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+}
+
+.bed-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.bed-card-header h3 {
+    color: #172554;
+    font-size: 19px;
+}
+
+.bed-card > p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.bed-card-footer {
+    border-top: 1px solid #edf0f5;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bed-card-footer span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.bed-card-footer strong {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .bed-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .bed-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
