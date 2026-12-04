@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Management | PMS</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>PMS Admin</h2>
+    <form action="/logout" method="POST">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/rooms">Room Management</a>
+        <a href="/admin/tenants" class="active">Tenant Management</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1>Tenant Management</h1>
+                <p>Manage your PG tenants and their details.</p>
+            </div>
+
+            <a href="/admin/tenants/add" class="add-btn">
+                + Add Tenant
+            </a>
+        </div>
+
+        <section class="room-stats">
+            <div class="room-stat">
+                <h3><%= tenants.length %></h3>
+                <p>Total Tenants</p>
+            </div>
+
+            <div class="room-stat">
+                <h3>
+                    <%= tenants.filter(t => t.status === "active").length %>
+                </h3>
+                <p>Active Tenants</p>
+            </div>
+
+            <div class="room-stat">
+                <h3>
+                    <%= tenants.filter(t => !t.bed_id).length %>
+                </h3>
+                <p>Without Assigned Bed</p>
+            </div>
+        </section>
+
+        <section class="room-table-container">
+            <h2>All Tenants</h2>
+
+            <% if (tenants.length === 0) { %>
+                <div class="empty-state">
+                    <h3>No tenants found</h3>
+                    <p>Add your first tenant to get started.</p>
+                </div>
+            <% } else { %>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Room</th>
+                                <th>Bed</th>
+                                <th>Rent / Month</th>
+                                <th>Check-in</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% tenants.forEach(tenant => { %>
+                                <tr>
+                                    <td><%= tenant.tenant_id %></td>
+                                    <td><%= tenant.name %></td>
+                                    <td><%= tenant.email %></td>
+                                    <td><%= tenant.phone %></td>
+                                    <td><%= tenant.room_number || "Not Assigned" %></td>
+                                    <td><%= tenant.bed_number || "Not Assigned" %></td>
+                                    <td>
+                                        <%= tenant.monthly_rent !== null
+                                            ? "₹" + Number(tenant.monthly_rent).toLocaleString("en-IN")
+                                            : "—" %>
+                                    </td>
+                                    <td>
+                                        <%= tenant.check_in
+                                            ? new Date(tenant.check_in).toLocaleDateString("en-IN")
+                                            : "—" %>
+                                    </td>
+                                    <td>
+                                        <span class="room-status <%= tenant.status %>">
+                                            <%= tenant.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } %>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Tenant | PMS</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/rooms.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h2>PMS Admin</h2>
+        <form action="/logout" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/rooms">Room Management</a>
+            <a href="/admin/tenants" class="active">Tenant Management</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-header">
+                <div>
+                    <h1>Add New Tenant</h1>
+                    <p>Create a tenant profile and assign an available bed.</p>
+                </div>
+
+                <a href="/admin/tenants" class="add-btn">Back to Tenants</a>
+            </div>
+
+            <section class="room-table-container">
+                <form class="room-form" action="/admin/tenants/add" method="POST">
+                    <div class="form-group">
+                        <label for="user_id">Registered User *</label>
+
+                        <select id="user_id" name="user_id" required>
+                            <option value="">Select a registered user</option>
+
+                            <% users.forEach(account=> { %>
+                                <option value="<%= account.user_id %>">
+                                    <%= account.name %> (<%= account.email %>)
+                                </option>
+                                <% }) %>
+                        </select>
+
+                        <% if (users.length===0) { %>
+                            <p>No unassigned tenant accounts found. Register a user first.</p>
+                            <% } %>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bed_id">Available Bed *</label>
+                        <select id="bed_id" name="bed_id" required>
+                            <option value="">Select a bed</option>
+                            <% beds.forEach(bed=> { %>
+                                <option value="<%= bed.bed_id %>">
+                                    Room <%= bed.room_number %> -
+                                        <%= bed.bed_number %> -
+                                            ₹<%= Number(bed.monthly_rent).toLocaleString("en-IN") %>/month
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emergency_contact">Emergency Contact</label>
+                        <input type="tel" id="emergency_contact" name="emergency_contact">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="check_in">Check-in Date *</label>
+                        <input type="date" id="check_in" name="check_in" required>
+                    </div>
+
+                    <button type="submit" class="save-btn">
+    Add Tenant
+</button>
+
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

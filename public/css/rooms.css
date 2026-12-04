@@ -209,3 +209,28 @@ td {
     }
 }
 
+/* tenants style  */
+/* Tenant form improvements */
+.room-form select,
+.room-form input,
+.room-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+}
+
+.room-form select:focus,
+.room-form input:focus,
+.room-form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.room-form .save-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

@@ -7,6 +7,7 @@ const adminRoutes = require("./routes/adminroutes");
 const roomRoutes = require("./routes/roomRoutes");
 const tenantRoutes = require("./routes/tenantRoutes");
 const bedRoutes = require("./routes/bedRoutes");
+const tenantManagementRoutes = require("./routes/tenantManagementRoutes");
 
 
 const session = require("express-session");
@@ -62,6 +63,7 @@ app.use("/admin", adminRoutes);
 app.use("/admin/rooms", roomRoutes);
 app.use("/tenant", tenantRoutes);
 app.use("/admin/beds", bedRoutes);
+app.use("/admin/tenants", tenantManagementRoutes);
 
 // Server
 const PORT = process.env.PORT || 3000;
